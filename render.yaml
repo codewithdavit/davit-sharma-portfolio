@@ -1,0 +1,13 @@
+# Render Blueprint: in Render choose New > Blueprint and pick this repository.
+services:
+  - type: web
+    name: davit-sharma-portfolio
+    runtime: node
+    plan: free
+    buildCommand: bun install --frozen-lockfile && bun run build
+    startCommand: node .output/server/index.mjs
+    envVars:
+      - key: NITRO_PRESET
+        value: node-server
+      - key: NODE_VERSION
+        value: "22"
